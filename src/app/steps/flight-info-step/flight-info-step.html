@@ -1,0 +1,65 @@
+<div
+    [formGroup]="formGroup()"
+    class="bg-base-100 p-4 rounded-lg border border-base-300 space-y-5 mt-6 animate-slide-in"
+>
+    <h2 class="text-lg font-semibold text-secondary">Informations de vol</h2>
+    <p class="text-sm text-base-content/70">
+        Choisissez vos villes et vos dates :
+    </p>
+
+    <div class="grid sm:grid-cols-2 gap-4">
+        <div class="flex flex-col gap-2">
+            <label class="label font-medium" for="startCity">Ville de départ</label>
+            <select
+                class="select transition-colors duration-350 ease-in-out [&.ng-touched.ng-invalid]:border-error [&.ng-touched.ng-valid]:border-success"
+                formControlName="startCity"
+                id="startCity"
+            >
+                <option disabled selected value="">-- Choisir la ville de départ --</option>
+                @for (city of cityData(); track $index) {
+                    <option [value]="city.name">{{ city.name }}</option>
+                }
+            </select>
+            <app-form-error [control]="formGroup().get('startCity')!"/>
+        </div>
+
+        <div class="flex flex-col gap-2">
+            <label class="label font-medium" for="endCity">Ville d'arrivée</label>
+            <select
+                class="select transition-colors duration-350 ease-in-out [&.ng-touched.ng-invalid]:border-error [&.ng-touched.ng-valid]:border-success"
+                formControlName="endCity"
+                id="endCity"
+            >
+                <option disabled selected value="">-- Choisir la ville d'arrivée --</option>
+                @for (city of cityData(); track $index) {
+                    <option [value]="city.name">{{ city.name }}</option>
+                }
+            </select>
+            <app-form-error [control]="formGroup().get('endCity')!"/>
+        </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-4">
+        <div class="flex flex-col gap-2">
+            <label class="label font-medium" for="dateOfStart">Date de départ</label>
+            <input
+                class="input transition-colors duration-350 ease-in-out [&.ng-touched.ng-invalid]:border-error [&.ng-touched.ng-valid]:border-success"
+                formControlName="dateOfStart"
+                id="dateOfStart"
+                type="date"
+            />
+            <app-form-error [control]="formGroup().get('dateOfStart')!"/>
+        </div>
+
+        <div class="flex flex-col gap-2">
+            <label class="label font-medium" for="dateOfEnd">Date de retour</label>
+            <input
+                class="input transition-colors duration-350 ease-in-out [&.ng-touched.ng-invalid]:border-error [&.ng-touched.ng-valid]:border-success"
+                formControlName="dateOfEnd"
+                id="dateOfEnd"
+                type="date"
+            />
+            <app-form-error [control]="formGroup()"/>
+        </div>
+    </div>
+</div>

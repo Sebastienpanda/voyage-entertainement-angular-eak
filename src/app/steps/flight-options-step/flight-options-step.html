@@ -1,0 +1,37 @@
+<div
+    [formGroup]="formGroup()"
+    class="bg-base-100 p-4 rounded-lg border border-base-300 space-y-5 mt-6 animate-slide-in"
+>
+    <h2 class="text-lg font-semibold text-secondary">Option de vol</h2>
+    <p class="text-sm text-base-content/70">
+        Choisissez vos options de vol
+    </p>
+
+    <div class="grid sm:grid-cols-2 gap-4">
+        <div class="flex flex-row gap-2">
+            <input
+                class="checkbox checkbox-primary"
+                formControlName="bagage"
+                id="bagage"
+                name="bagage"
+                type="checkbox"
+            >
+            <label class="label font-medium" for="bagage">Bagage en soute ?</label>
+        </div>
+
+        <div class="flex flex-row gap-2">
+            <label class="label font-medium" for="classVoyage">Classe de voyage</label>
+            <select
+                class="select transition-colors duration-350 ease-in-out [&.ng-touched.ng-invalid]:border-error [&.ng-touched.ng-valid]:border-success"
+                formControlName="classVoyage"
+                id="classVoyage"
+            >
+                <option disabled selected value="">-- Choisir la classe --</option>
+                @for (classVoyage of classVoyageData(); track $index) {
+                    <option [value]="classVoyage.name">{{ classVoyage.label }}</option>
+                }
+            </select>
+            <app-form-error [control]="formGroup().get('classVoyage')!"/>
+        </div>
+    </div>
+</div>

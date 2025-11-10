@@ -1,0 +1,63 @@
+<div class="animate-slide-in">
+    <div [formGroup]="formGroup()" class="space-y-5">
+        <div class="flex flex-col gap-2">
+            <label class="label" for="firstName">
+                Prénom
+            </label>
+            <input
+                class="input w-full transition-colors duration-350 ease-in-out [&.ng-touched.ng-invalid]:border-error [&.ng-touched.ng-valid]:border-success"
+                formControlName="firstName"
+                id="firstName"
+                name="firstName"
+                placeholder="Ex: Paul"
+                type="text"
+            />
+            <app-form-error [control]="formGroup().get('firstName')!"/>
+        </div>
+        
+        <div class="flex flex-col gap-2">
+            <label class="label" for="lastName">
+                Nom
+            </label>
+            <input
+                class="input w-full transition-colors duration-350 ease-in-out [&.ng-touched.ng-invalid]:border-error [&.ng-touched.ng-valid]:border-success"
+                formControlName="lastName"
+                id="lastName"
+                name="lastName"
+                placeholder="Ex: Dubois"
+                type="text"
+            />
+            <app-form-error [control]="formGroup().get('lastName')!"/>
+        </div>
+
+        <div class="flex flex-col gap-2">
+            <label class="label" for="email">
+                Adresse Mail
+            </label>
+            <input
+                class="input w-full transition-colors duration-350 ease-in-out [&.ng-touched.ng-invalid]:border-error [&.ng-touched.ng-valid]:border-success"
+                formControlName="email"
+                id="email"
+                name="email"
+                placeholder="exemple@mail.com"
+                type="email"
+            />
+            <app-form-error [control]="formGroup().get('email')!"/>
+        </div>
+
+        <div class="flex flex-col gap-2">
+            <label class="label" for="phone">
+                Numéro de téléphone
+            </label>
+            <input
+                class="input w-full transition-colors duration-350 ease-in-out [&.ng-touched.ng-invalid]:border-error [&.ng-touched.ng-valid]:border-success"
+                formControlName="phone"
+                id="phone"
+                name="phone"
+                placeholder="+33 6 12 34 56 78"
+                type="tel"
+            />
+            <app-form-error [control]="formGroup().get('phone')!"/>
+        </div>
+    </div>
+</div>

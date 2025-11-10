@@ -1,0 +1,13 @@
+<div class="flex mb-8">
+    <ul class="steps w-full">
+        @for (step of stepperService.steps(); track step.id) {
+            <li
+                (click)="goToStep($index)"
+                [class.step-primary]="stepperService.currentStep() >= $index"
+                class="step cursor-pointer transition duration-350 ease-in-out text-xs md:text-sm">
+                <span class="hidden md:block">{{ step.label }}</span>
+                <span class="md:hidden">{{ step.shortLabel }}</span>
+            </li>
+        }
+    </ul>
+</div>

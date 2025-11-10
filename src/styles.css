@@ -1,1 +1,67 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+@theme {
+  --animate-fade-in: fade-in 350ms ease-in-out forwards;
+  --animate-slide-in: slide-in 300ms ease-out forwards;
+
+  @keyframes fade-in {
+    0% {
+      opacity: 0;
+      transform: translateY(-8px);
+      max-height: 0;
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+      max-height: 100px;
+    }
+  }
+
+  @keyframes slide-in {
+    0% {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}
+
+@plugin "daisyui";
+
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  prefersdark: false;
+  color-scheme: "light";
+  --color-base-100: oklch(100% 0 0);
+  --color-base-200: oklch(98% 0.003 247.858);
+  --color-base-300: oklch(96% 0.007 247.896);
+  --color-base-content: oklch(0.38 0.037 257.781);
+  --color-primary: oklch(0.484 0.229 292.07);
+  --color-primary-content: oklch(100% 0 0);
+  --color-secondary: oklch(0.6559 0.2118 354.31);
+  --color-secondary-content: oklch(13% 0.028 261.692);
+  --color-accent: oklch(0.7148 0.1257 215.22);
+  --color-accent-content: oklch(13% 0.028 261.692);
+  --color-neutral: oklch(27% 0.041 260.031);
+  --color-neutral-content: oklch(100% 0 0);
+  --color-info: oklch(0.6231 0.188 259.81);
+  --color-info-content: oklch(13% 0.028 261.692);
+  --color-success: oklch(0.6959 0.1491 162.48);
+  --color-success-content: oklch(13% 0.028 261.692);
+  --color-warning: oklch(0.7686 0.1647 70.08);
+  --color-warning-content: oklch(13% 0.028 261.692);
+  --color-error: oklch(0.6368 0.2078 25.33);
+  --color-error-content: oklch(13% 0.028 261.692);
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}

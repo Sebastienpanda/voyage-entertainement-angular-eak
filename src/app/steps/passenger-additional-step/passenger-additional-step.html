@@ -1,0 +1,68 @@
+<div
+    [formGroup]="formGroup()"
+    class="bg-base-100 p-4 rounded-lg border border-base-300 space-y-4 animate-slide-in"
+>
+    <h2 class="text-lg font-semibold text-secondary">
+        Passager supplémentaire
+    </h2>
+
+    <div class="flex flex-col gap-2">
+        <label class="label">
+            <input
+                class="checkbox checkbox-primary"
+                formControlName="hasAdditional"
+                type="checkbox"
+            />
+            <span>Ajouter un passager supplémentaire</span>
+        </label>
+    </div>
+
+    @if (formGroup().get('hasAdditional')?.value) {
+        <div class="space-y-4 mt-8">
+            <div class="flex flex-col gap-2">
+                <label class="label" for="additionalFirstName">
+                    Prénom du passager supplémentaire
+                </label>
+                <input
+                    class="input w-full transition-colors duration-350 ease-in-out [&.ng-touched.ng-invalid]:border-error [&.ng-touched.ng-valid]:border-success"
+                    formControlName="firstName"
+                    id="additionalFirstName"
+                    name="additionalFirstName"
+                    placeholder="Ex: Marie"
+                    type="text"
+                />
+                <app-form-error [control]="formGroup().get('firstName')!"/>
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <label class="label" for="additionalLastName">
+                    Nom du passager supplémentaire
+                </label>
+                <input
+                    class="input w-full transition-colors duration-350 ease-in-out [&.ng-touched.ng-invalid]:border-error [&.ng-touched.ng-valid]:border-success"
+                    formControlName="lastName"
+                    id="additionalLastName"
+                    name="additionalLastName"
+                    placeholder="Ex: Martin"
+                    type="text"
+                />
+                <app-form-error [control]="formGroup().get('lastName')!"/>
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <label class="label" for="additionalAge">
+                    Âge du passager supplémentaire
+                </label>
+                <input
+                    class="input w-full transition-colors duration-350 ease-in-out [&.ng-touched.ng-invalid]:border-error [&.ng-touched.ng-valid]:border-success"
+                    formControlName="age"
+                    id="additionalAge"
+                    name="additionalAge"
+                    placeholder="Ex: 25"
+                    type="number"
+                />
+                <app-form-error [control]="formGroup().get('age')!"/>
+            </div>
+        </div>
+    }
+</div>
